@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand-red: #e5363b;
+  --color-brand-red-muted: rgba(229, 54, 59, 0.1);
+
+  /* Backgrounds */
+  --color-bg-primary: #0f0f0f;
+  --color-bg-surface: #1a1a1a;
+  --color-bg-elevated: #242424;
+
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #525252;
+
+  /* Border */
+  --color-border: #2e2e2e;
+
+  /* Typography */
+  --font-mono: "Space Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e5363b;
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(229, 54, 59, 0.25);
+  color: #ffffff;
+}
+
+/* ─── Marquee Animation ─────────────────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Dot Grid Texture ──────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, #2e2e2e 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Focus Styles ──────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #e5363b;
+  outline-offset: 2px;
+}
+
+/* ─── Smooth transitions for interactive elements ───────────── */
+a,
+button {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
